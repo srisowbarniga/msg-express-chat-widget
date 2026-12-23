@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Live Chat Widget</title>
+    <link rel="icon" href="data:,">
+
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <main>
+        <h1>Say hello to everyone here</h1>
+        <p>Open the chat bubble, enter your name and start chatting.</p>
+    </main>
+
+    <!-- Chat Panel -->
+    <section id="panel" class="panel" hidden>
+
+        <header>
+            <h2>Live Chat</h2>
+            <button id="closeBtn" type="button" aria-label="Close chat">X</button>
+        </header>
+
+        <!-- Name Form -->
+        <form id="nameForm" class="name-form">
+
+            <label for="nameInput">Enter your name:</label>
+
+            <input
+                type="text"
+                id="nameInput"
+                maxlength="30"
+                required
+            >
+
+            <button type="submit">Join Chat</button>
+
+        </form>
+
+        <!-- Chat Messages -->
+        <ul id="messages" class="messages" aria-live="polite"></ul>
+
+        <!-- Typing Status -->
+        <p id="typing" class="typing"></p>
+
+        <!-- Connection Status -->
+        <p id="status" class="status"></p>
+
+        <!-- Message Form -->
+        <form id="messageForm" class="message-form" hidden>
+
+            <input
+                type="text"
+                id="messageInput"
+                maxlength="500"
+                placeholder="Type a message"
+            >
+
+            <button id="sendBtn" type="submit">Send</button>
+
+        </form>
+
+    </section>
+
+    <!-- Chat Bubble -->
+    <button id="bubble" class="bubble" type="button" aria-label="Open chat">
+        💬
+        <span id="badge" class="badge" hidden>0</span>
+    </button>
+
+    <!-- Socket.IO -->
+    <script src="/socket.io/socket.io.js"></script>
+
+    <!-- JavaScript -->
+    <script src="script.js"></script>
+
+</body>
+</html>
